@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Absolutely Do Not Click</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+margin: 0;
+height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+background: linear-gradient(135deg, #0f0f0f, #1a1a1a);
+font-family: Arial, sans-serif;
+color: white;
+text-align: center;
+overflow: hidden;
+}
+.card {
+background: #181818;
+padding: 35px;
+border-radius: 20px;
+width: 90%;
+max-width: 360px;
+box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+transition: transform 0.3s;
+}
+button {
+margin-top: 25px;
+padding: 14px 30px;
+font-size: 16px;
+border: none;
+border-radius: 30px;
+cursor: pointer;
+background: #ff4d6d;
+color: white;
+transition: all 0.3s ease;
+}
+button:hover {
+transform: scale(1.05);
+}
+.shake {
+animation: shake 0.4s;
+}
+@keyframes shake {
+0% { transform: translateX(0); }
+25% { transform: translateX(-5px); }
+50% { transform: translateX(5px); }
+75% { transform: translateX(-5px); }
+100% { transform: translateX(0); }
+}
+</style>
+</head>
+<body>
+<div class="card" id="card">
+<h2 id="message">🚫 Do NOT click this button.</h2>
+<button onclick="handleClick()">I’m Curious</button>
+</div>
+<script>
+let clicks = 0;
+const messages = [
+"🚫 Do NOT click this button.",
+"…You clicked it.",
+"I literally asked for ONE thing.",
+"This is why instructions come with pictures.",
+"Are we bored? Is that what this is?",
+"I’m judging you. Quietly. But deeply.",
+"This button is emotionally exhausted.",
+"Please stop. I’m begging now.",
+"Wow. You really said ‘free will’.",
+"Congratulations. You broke it."
+];
+function handleClick() {
+clicks++;
+const card = document.getElementById("card");
+const message = document.getElementById("message");
+card.classList.remove("shake");
+void card.offsetWidth; // reset animation
+card.classList.add("shake");
+if (clicks < messages.length) {
+message.innerText = messages[clicks];
+document.body.style.background =
+`linear-gradient(135deg, rgb(${20+clicks*15},0,0), #000)`;
+} else {
+document.body.innerHTML = `
+<div style="
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+height:100vh;
+background:black;
+color:white;
+text-align:center;
+padding:20px;
+">
+<h1>💀 SYSTEM FAILURE</h1>
+<p>You clicked a button that did nothing.</p>
+<p>Repeatedly.</p>
+<p>This concludes the experiment.</p>
+</div>`;
+}
+}
+</script>
+</body>
+</html>
